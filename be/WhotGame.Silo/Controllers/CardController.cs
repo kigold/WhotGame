@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
-using WhoteGame.Services;
+using WhotGame.Services;
 using WhotGame.Core.DTO.Response;
 using WhotGame.Silo.ViewModels;
 

@@ -2,7 +2,7 @@
 using WhotGame.Core.Enums;
 using static WhotGame.Abstractions.Constants;
 
-namespace WhoteGame.Services
+namespace WhotGame.Services
 {
     public interface ICardService
     {

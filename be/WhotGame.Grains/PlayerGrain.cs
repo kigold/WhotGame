@@ -1,7 +1,7 @@
 ﻿using Orleans;
 using Orleans.Runtime;
 using System.ComponentModel.DataAnnotations;
-using WhoteGame.Services;
+using WhotGame.Services;
 using WhotGame.Abstractions.Extensions;
 using WhotGame.Abstractions.GrainTypes;
 using WhotGame.Abstractions.Models;

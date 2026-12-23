@@ -2,7 +2,7 @@
 using Orleans;
 using Orleans.Runtime;
 using System.ComponentModel.DataAnnotations;
-using WhoteGame.Services;
+using WhotGame.Services;
 using WhotGame.Abstractions.Extensions;
 using WhotGame.Abstractions.GrainTypes;
 using WhotGame.Abstractions.Models;
@@ -392,12 +392,11 @@ namespace WhotGame.Grains
             }
             var turnIncreament = _game.State.PlayerTurnReversed ? -increamentValue : increamentValue;
 
-            _game.State.CurrentPlayerTurnIndex = (_game.State.CurrentPlayerTurnIndex + turnIncreament);
+            _game.State.CurrentPlayerTurnIndex = _game.State.CurrentPlayerTurnIndex + turnIncreament;
 
-            //To Handle Negative Indexes
-            _game.State.CurrentPlayerTurnIndex = _game.State.CurrentPlayerTurnIndex > 0 
-                ? _game.State.CurrentPlayerTurnIndex % _game.State.ReadyPlayerIds.Count :
-                (_game.State.CurrentPlayerTurnIndex + _game.State.ReadyPlayerIds.Count) % _game.State.ReadyPlayerIds.Count;
+            // Robust positive modulo (C# % preserves sign, so normalize into [0, count))
+            var count = _game.State.ReadyPlayerIds.Count;
+            _game.State.CurrentPlayerTurnIndex = ((_game.State.CurrentPlayerTurnIndex % count) + count) % count;
             //TODO send player turn to all players
             await GameHub.BroadcastUpdateTurn(_gameHub, _game.State.Id, _players[_game.State.CurrentPlayerTurnIndex]);
             _skipPlayer = SkipPlayerType.None; //Reset _skipOnrPlayer

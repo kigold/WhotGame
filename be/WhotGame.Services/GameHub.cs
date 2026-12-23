@@ -3,7 +3,7 @@ using System.IdentityModel.Tokens.Jwt;
 using WhotGame.Abstractions.Models;
 using WhotGame.Core.DTO.Response;
 
-namespace WhoteGame.Services
+namespace WhotGame.Services
 {
     public class GameHub : Hub
     {

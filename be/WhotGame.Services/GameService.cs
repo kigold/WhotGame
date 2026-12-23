@@ -5,7 +5,7 @@ using WhotGame.Core.Data.Repositories;
 using WhotGame.Core.DTO.Response;
 using WhotGame.Core.Enums;
 
-namespace WhoteGame.Services
+namespace WhotGame.Services
 {
     public interface IGameService
     {

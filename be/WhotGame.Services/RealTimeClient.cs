@@ -1,7 +1,7 @@
 ﻿//using Microsoft.AspNetCore.SignalR;
 //using WhotGame.Abstractions.Models;
 
-//namespace WhoteGame.Services
+//namespace WhotGame.Services
 //{
 //    public interface IRealTimeClient
 //    {

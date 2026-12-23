@@ -212,11 +212,19 @@ namespace WhotGame.Silo.Controllers
 
         private static void AddUserClaims(User user, ClaimsIdentity identity)
         {
-            identity.AddClaim(OpenIddictConstants.Claims.Subject, user.Id.ToString(), OpenIddictConstants.Destinations.AccessToken);
-            identity.AddClaim(OpenIddictConstants.Claims.Username, user.UserName, OpenIddictConstants.Destinations.AccessToken);
-            identity.AddClaim(OpenIddictConstants.Claims.Name, user.FullName, OpenIddictConstants.Destinations.AccessToken);
-            identity.AddClaim(OpenIddictConstants.Claims.Email, user.Email, OpenIddictConstants.Destinations.AccessToken);
-            identity.AddClaim("avatar", user.Avatar, OpenIddictConstants.Destinations.AccessToken);
+            AddClaimIfNotEmpty(identity, OpenIddictConstants.Claims.Subject, user.Id.ToString());
+            AddClaimIfNotEmpty(identity, OpenIddictConstants.Claims.Username, user.UserName);
+            AddClaimIfNotEmpty(identity, OpenIddictConstants.Claims.Name, user.FullName);
+            AddClaimIfNotEmpty(identity, OpenIddictConstants.Claims.Email, user.Email);
+            AddClaimIfNotEmpty(identity, "avatar", user.Avatar);
+        }
+
+        private static void AddClaimIfNotEmpty(ClaimsIdentity identity, string type, string value)
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                identity.AddClaim(type, value, OpenIddictConstants.Destinations.AccessToken);
+            }
         }
 
     }

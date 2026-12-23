@@ -30,9 +30,9 @@ namespace WhotGame.Silo
         {
             var users = new List<User>
             {
-                new User { Firstname = "Admin", Lastname = "Mainman", Email = "admin@app.com", UserName = "admin@app.com" },
-                new User { Firstname = "Tester", Lastname = "Handyman", Email = "tester@app.com", UserName = "tester@app.com" },
-                new User { Firstname = "IT", Lastname = "Techbabe", Email = "it@app.com", UserName = "it@app.com" },
+                new User { Firstname = "Admin", Lastname = "Mainman", Email = "admin@app.com", UserName = "admin@app.com", Avatar = "" },
+                new User { Firstname = "Tester", Lastname = "Handyman", Email = "tester@app.com", UserName = "tester@app.com", Avatar = "" },
+                new User { Firstname = "IT", Lastname = "Techbabe", Email = "it@app.com", UserName = "it@app.com", Avatar = "" },
             };
             using var scope = _serviceProvider.CreateScope();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
