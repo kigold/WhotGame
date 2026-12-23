@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
 using WhotGame.Core.Data.Models;
 
 namespace WhotGame.Core.Data.Context
@@ -52,7 +53,7 @@ namespace WhotGame.Core.Data.Context
                .Build();
             //var connectionString = "Data Source=.;Initial Catalog=approvalEngine;Integrated Security=true;";
             var connectionString = configuration["ConnectionStrings:Default"];
-            optionsBuilder.UseSqlServer(connectionString);
+            optionsBuilder.UseNpgsql(connectionString);
         }
     }
 }

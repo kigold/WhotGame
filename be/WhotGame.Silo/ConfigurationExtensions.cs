@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
 using Microsoft.OpenApi.Models;
 using OpenIddict.Validation.AspNetCore;
 using WhotGame.Core.Data.Models;
@@ -30,7 +31,7 @@ namespace WhotGame.Silo
             var connectionString = configuration.GetConnectionString("Default");
             services.AddDbContext<AppDbContext>(options =>
             {
-                options.UseSqlServer(connectionString, b => b.MigrationsAssembly(typeof(AppDbContext).FullName));
+                options.UseNpgsql(connectionString, b => b.MigrationsAssembly(typeof(AppDbContext).FullName));
             });
         }
 
@@ -167,7 +168,7 @@ namespace WhotGame.Silo
             services.AddDbContext<AppDbContext>(options =>
             {
                 // Configure Entity Framework Core to use Microsoft SQL Server.
-                options.UseSqlServer(configuration.GetConnectionString("Default"));
+                options.UseNpgsql(configuration.GetConnectionString("Default"));
 
                 // Register the entity sets needed by OpenIddict.
                 // Note: use the generic overload if you need to replace the default OpenIddict entities.
