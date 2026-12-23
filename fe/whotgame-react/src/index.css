@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-whot-red: #ef4444;
+  --color-whot-blue: #3b82f6;
+  --color-whot-green: #22c55e;
+  --color-whot-yellow: #eab308;
+  --color-whot-joker: #8b5cf6;
+  --color-whot-dark: #0f172a;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --animate-card-deal: cardDeal 0.5s ease-out forwards;
+  --animate-card-play: cardPlay 0.3s ease-out forwards;
+  @keyframes cardDeal {
+    0% { transform: translateY(-100px) scale(0.8); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes cardPlay {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(0, -120px) scale(1.1); opacity: 0; }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+
+  body {
+    @apply bg-whot-dark text-white font-sans antialiased selection:bg-brand-500 selection:text-white;
+    overflow-x: hidden;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl shadow-2xl;
+  }
+
+  .card-glass {
+    @apply bg-white/10 border border-white/20 rounded-2xl shadow-lg backdrop-blur-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/20 hover:bg-white/10 text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-200;
+  }
+}

@@ -9,7 +9,7 @@ using WhotGame.Core.Data.Models;
 using WhotGame.Core.Data.Context;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using WhotGame.Core.Data.Repositories;
-using WhoteGame.Services;
+using WhotGame.Services;
 
 namespace WhotGame.Silo
 {

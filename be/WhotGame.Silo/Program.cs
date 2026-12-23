@@ -1,6 +1,6 @@
 using Orleans;
 using Orleans.Hosting;
-using WhoteGame.Services;
+using WhotGame.Services;
 using WhotGame.Silo;
 
 var builder = WebApplication.CreateBuilder(args);
