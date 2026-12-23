@@ -20,7 +20,7 @@ export default function Signup() {
     e.preventDefault()
     setIsLoading(true)
     try {
-      await authApi.signup({ firstname, lastname, email, password })
+      await authApi.signup({ firstname, lastname, email, password, avatar: '' })
       toast.success('Account created! Please sign in.')
       navigate('/login')
     } catch (err: any) {

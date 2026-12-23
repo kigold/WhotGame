@@ -28,7 +28,7 @@ export const api = {
 }
 
 export const authApi = {
-  signup: (payload: { firstname: string; lastname: string; email: string; password: string }) =>
+  signup: (payload: { firstname: string; lastname: string; email: string; password: string; avatar?: string }) =>
     api.post<{ id: number; email: string }>('/api/Authorization/CreateUser', payload),
   login: (payload: { email: string; password: string }) => {
     const form = new URLSearchParams()
